@@ -57,6 +57,13 @@ Detener el software ejecutado en el contenedor:
 podman ps
 podman stop ID_DEL_CONTEINER
 
+K6:
+
+sudo snap install k6
+mkdir Carpeta_Nueva
+cd Carpeta_Nueva
+k6 tu_programa_k6.js
+
 
 CASOS de PRUEBA:
 =================
@@ -83,4 +90,5 @@ Q6S4I4A2@yosabre123
 3. Al ir a Ejecuciones De Pruebas Y Resultados podrás añadir plan de pruebas.
 4. Si quiero añadir casos de Prueba, puedo ir a Casos De Prueba.
 5. Las ejecuciones de pruebas son antes de agregar los casos de pruebas.
+
 
