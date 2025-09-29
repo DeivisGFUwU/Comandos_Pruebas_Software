@@ -1,0 +1,86 @@
+Caja NEGRA:
+============
+
+1. Entras a ORACLE VBOX, inicias el programa Ubuntu. (contraseña: ESAN2100)
+2. Abres una terminal desde "Descargas" y escribes: sudo nano /etc/sysctl.conf
+	2.1. Te pedirá contraseña de nuevo, lo agregas nomás.
+3. Al final de eso agregas o actualizas:
+	Agregar al final net.ipv4.ip_unprivileged_port_start=80
+4. CTRL+O _ ENTER _ CTRL+X
+5. Reinicias escribiendo: reboot
+
+Luego te pedirán descargar algún archivo y sólo tendrás que ejecutarlo con podman: (en terminal)
+
+1. cd ..
+2. cd Descargas
+3. ls --> (Aquí escoges el archivo descargado)
+4. podman load -i tu-archivo-descargado.tar
+5. podman run -p 80:80 tu-archivo-descargado
+
+Su visualización estará en el navegador como: http://localhost:80
+Aquí haces tus Pruebas de Análisis del Valor Límite:
+
+Test Case ID____Calor de Entrada___Salida Esperada
+TC001               4                no ingresas
+
+También sobre Prueba de Tabla de Decisiones:
+
+CONDICIÓN______________TC1_TC2_TC3_ … F
+¿es el user correcto?  V    V   V  … F
+…
+ACCIONES
+Permite ingresar       check _  _  _
+
+
+
+
+
+Caja BLANCA:
+=============
+
+Me dicen que tengo que crear una carpeta en el escritorio con mkdir nombre_de_mi_carpeta (en temrinal)
+Accedo a la carpeta con cd nombre_de_mi_carpeta
+code .
+
+Me piden agregar la carpeta de los programas ahí y yap.
+Solo tengo que analizar cobertura de SENTECIAS y de DECISIONES:
+A. Sentencias: (# de líneas leídas)/(# de líneas total en el programa)*100
+B. Decisiones: (# de líneas de una decisión)/(# de líneas de las deciciones)*100
+Imagina que son 2 decisiones, cada decisión tiene 2 líneas, serían 4 líneas totales de las decisiones.
+Ahora imagina que sólo tomará una de las 2 decisiones. Entonces la fórmula será: (2/4)*100 = 50.00%
+
+
+Comandos IMPORTANTES:
+=====================
+
+Detener el software ejecutado en el contenedor:
+podman ps
+podman stop ID_DEL_CONTEINER
+
+
+CASOS de PRUEBA:
+=================
+BDD
+Test Case ID: TC_Login_001
+	Feature: Login de usuario.
+	Scenario: Ingreso permitido.
+	Given: La app corre en la web.
+	And: la app inicia por Login.
+	When: Se ingresa usuario: 1234 y Password: sad
+	And: Selecciona continuar.
+	Then: Mensaje de ingreso permitido
+	And: usuario puede ver su cuenta satisfactoriamente.
+
+ENTORNOS DE PRUEBAS:
+=====================
+
+Mi entorno test rail: https://deivisgf.testrail.io/index.php?/reports/overview/1
+maycolguivar11@gmail.com
+Q6S4I4A2@yosabre123
+
+1. Creas nuevo proyecto en "Añadir proyecto". Agregas el nombre.
+2. Vuelves al menú inicial clickeando el ícono TestRail y abres tu proyecto.
+3. Al ir a Ejecuciones De Pruebas Y Resultados podrás añadir plan de pruebas.
+4. Si quiero añadir casos de Prueba, puedo ir a Casos De Prueba.
+5. Las ejecuciones de pruebas son antes de agregar los casos de pruebas.
+
